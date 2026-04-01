@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer — Women Safety Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <div class="loader-icon"><i class="bi bi-shield-heart-fill"></i></div>
+      <p class="loader-text">SafeHer</p>
+      <p class="loader-sub">Initializing your safety dashboard...</p>
+    </div>
+  </div>
+
+  <!-- APP WRAPPER -->
+  <div id="appWrapper" class="d-none">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <i class="bi bi-shield-heart-fill brand-icon"></i>
+        <span class="brand-name">SafeHer</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#sos-section" class="nav-link active" data-section="sos-section">
+          <i class="bi bi-exclamation-octagon-fill"></i><span>SOS Alert</span>
+        </a>
+        <a href="#location-section" class="nav-link" data-section="location-section">
+          <i class="bi bi-geo-alt-fill"></i><span>Location</span>
+        </a>
+        <a href="#contacts-section" class="nav-link" data-section="contacts-section">
+          <i class="bi bi-people-fill"></i><span>Contacts</span>
+        </a>
+        <a href="#log-section" class="nav-link" data-section="log-section">
+          <i class="bi bi-journal-text"></i><span>Activity Log</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer"><span class="version-tag">v1.0.0</span></div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+
+      <!-- NAVBAR -->
+      <header class="top-navbar">
+        <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="navbar-title">
+          <i class="bi bi-shield-heart-fill"></i> SafeHer Dashboard
+        </div>
+        <div class="navbar-actions">
+          <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+          </button>
+          <button class="icon-btn position-relative" id="notifBtn" aria-label="Notifications">
+            <i class="bi bi-bell-fill"></i>
+            <span class="notif-badge" id="notifBadge">0</span>
+          </button>
+          <div class="profile-avatar" title="Profile">
+            <i class="bi bi-person-fill"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <main class="dashboard-content">
+
+        <!-- Status Bar -->
+        <div class="status-bar glass-card mb-4">
+          <div class="status-left">
+            <span class="status-label">Current Status:</span>
+            <span id="safetyBadge" class="safety-badge safe">
+              <i class="bi bi-shield-check-fill"></i> Safe
+            </span>
+          </div>
+          <div class="status-right">
+            <button id="markSafeBtn" class="btn-safe" style="display:none">
+              <i class="bi bi-shield-check"></i> Mark Safe
+            </button>
+            <span class="status-time" id="statusTime"></span>
+          </div>
+        </div>
+
+        <!-- ROW 1: SOS + Location -->
+        <div class="row g-4 mb-4">
+
+          <!-- SOS -->
+          <div class="col-lg-5" id="sos-section">
+            <div class="glass-card sos-card h-100">
+              <div class="card-header-custom">
+                <i class="bi bi-exclamation-octagon-fill text-danger"></i>
+                <h5>Emergency SOS</h5>
+              </div>
+              <div class="sos-body">
+                <p class="sos-desc">Tap the button to trigger an emergency siren and alert all your contacts instantly.</p>
+                <div class="sos-btn-wrapper">
+                  <button id="sosButton" class="sos-btn" aria-label="SOS Emergency Button">
+                    <span class="sos-ring sos-ring-1"></span>
+                    <span class="sos-ring sos-ring-2"></span>
+                    <span class="sos-ring sos-ring-3"></span>
+                    <span class="sos-inner">
+                      <i class="bi bi-exclamation-lg"></i>
+                      <span>SOS</span>
+                    </span>
+                  </button>
+                </div>
+                <p class="sos-hint"><i class="bi bi-volume-up-fill"></i> Siren + alert sent to all contacts</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="col-lg-7" id="location-section">
+            <div class="glass-card h-100">
+              <div class="card-header-custom">
+                <i class="bi bi-geo-alt-fill text-info"></i>
+                <h5>Live Location</h5>
+                <span id="locationStatus" class="status-dot dot-inactive ms-auto" title="Location inactive"></span>
+              </div>
+              <div class="location-body">
+                <!-- Coordinates -->
+                <div class="coords-display">
+                  <div class="coord-item">
+                    <span class="coord-label"><i class="bi bi-arrow-up-right"></i> Latitude</span>
+                    <span class="coord-value" id="latValue">--</span>
+                  </div>
+                  <div class="coord-divider"></div>
+                  <div class="coord-item">
+                    <span class="coord-label"><i class="bi bi-arrow-right-up"></i> Longitude</span>
+                    <span class="coord-value" id="lngValue">--</span>
+                  </div>
+                  <div class="coord-divider"></div>
+                  <div class="coord-item">
+                    <span class="coord-label"><i class="bi bi-speedometer2"></i> Accuracy</span>
+                    <span class="coord-value" id="accValue">--</span>
+                  </div>
+                </div>
+
+                <!-- MAP — real OpenStreetMap iframe + overlay -->
+                <div class="map-container">
+                  <!-- Overlay shown while waiting for location -->
+                  <div id="mapPlaceholderOverlay" class="map-overlay-waiting">
+                    <div class="map-grid"></div>
+                    <div class="map-wait-msg">
+                      <i class="bi bi-map"></i>
+                      <p id="mapMsg">Waiting for location...</p>
+                    </div>
+                  </div>
+                  <!-- Real map iframe (hidden until location acquired) -->
+                  <iframe
+                    id="mapFrame"
+                    title="Live Location Map"
+                    style="display:none; border:0; width:100%; height:100%; border-radius:12px;"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+
+                <div class="location-actions mt-3">
+                  <button id="shareLocationBtn" class="btn-location">
+                    <i class="bi bi-share-fill"></i> Share Location
+                  </button>
+                  <button id="refreshLocationBtn" class="btn-outline-location">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                  </button>
+                </div>
+                <p id="locationError" class="location-error" style="display:none"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Contacts + Log -->
+        <div class="row g-4">
+
+          <!-- Contacts -->
+          <div class="col-lg-6" id="contacts-section">
+            <div class="glass-card h-100">
+              <div class="card-header-custom">
+                <i class="bi bi-people-fill text-warning"></i>
+                <h5>Emergency Contacts</h5>
+                <span class="contact-count ms-auto" id="contactCount">0</span>
+              </div>
+              <form id="contactForm" class="contact-form" novalidate>
+                <input type="hidden" id="editIndex" value="-1" />
+                <div class="form-row">
+                  <div class="form-group-custom">
+                    <label for="contactName"><i class="bi bi-person"></i> Name</label>
+                    <input type="text" id="contactName" class="form-input" placeholder="Full name" autocomplete="off" />
+                    <span class="field-error" id="nameError"></span>
+                  </div>
+                  <div class="form-group-custom">
+                    <label for="contactPhone"><i class="bi bi-telephone"></i> Phone</label>
+                    <input type="tel" id="contactPhone" class="form-input" placeholder="e.g. 9876543210" autocomplete="off" />
+                    <span class="field-error" id="phoneError"></span>
+                  </div>
+                </div>
+                <button type="submit" class="btn-add-contact" id="contactSubmitBtn">
+                  <i class="bi bi-plus-circle-fill"></i> Add Contact
+                </button>
+              </form>
+              <div class="contacts-list" id="contactsList">
+                <div class="empty-state" id="noContactsMsg">
+                  <i class="bi bi-person-x"></i>
+                  <p>No emergency contacts added yet.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Log -->
+          <div class="col-lg-6" id="log-section">
+            <div class="glass-card h-100">
+              <div class="card-header-custom">
+                <i class="bi bi-journal-text text-success"></i>
+                <h5>Activity Log</h5>
+                <button id="clearLogBtn" class="btn-clear-log ms-auto">
+                  <i class="bi bi-trash3"></i> Clear
+                </button>
+              </div>
+              <div class="log-list" id="activityLog">
+                <div class="empty-state" id="noLogMsg">
+                  <i class="bi bi-journal-x"></i>
+                  <p>No activity recorded yet.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SOS MODAL -->
+  <div id="sosModal" class="sos-modal-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+    <div class="sos-modal-box">
+      <div class="sos-modal-header">
+        <div class="sos-pulse-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <h3 id="sosModalTitle">🚨 SOS Alert Sent!</h3>
+        <p>Emergency alert dispatched to your contacts.</p>
+      </div>
+      <div class="sos-modal-body">
+        <p class="recipients-label"><i class="bi bi-send-fill"></i> Alert sent to:</p>
+        <div id="sosRecipientsList" class="recipients-list"></div>
+      </div>
+      <div class="sos-modal-footer">
+        <button id="sosModalClose" class="btn-dismiss">
+          <i class="bi bi-x-circle"></i> Dismiss Alert
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="callToast" class="call-toast d-none">
+    <i class="bi bi-telephone-fill"></i>
+    <span id="callToastMsg">Calling...</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
